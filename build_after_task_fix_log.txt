@@ -1,0 +1,153 @@
+﻿Processing esp32dev (platform: espressif32; board: esp32dev; framework: espidf)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (6.12.0) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-espidf @ 3.50500.0 (5.5.0) 
+ - tool-cmake @ 3.30.2 
+ - tool-esp-rom-elfs @ 0.0.1+20241011 
+ - tool-esptoolpy @ 2.40900.250804 (4.9.0) 
+ - tool-idf @ 1.0.1 
+ - tool-mconf @ 1.4060000.20190628 (406.0.0) 
+ - tool-mkfatfs @ 2.0.1 
+ - tool-mklittlefs @ 1.203.210628 (2.3) 
+ - tool-mkspiffs @ 2.230.0 (2.30) 
+ - tool-ninja @ 1.9.0 
+ - tool-riscv32-esp-elf-gdb @ 11.2.0+20220823 
+ - tool-xtensa-esp-elf-gdb @ 11.2.0+20230208 
+ - toolchain-esp32ulp @ 1.23800.240113 (2.38.0) 
+ - toolchain-xtensa-esp-elf @ 14.2.0+20241119
+Reading CMake configuration...
+Warning! Flash memory size mismatch detected. Expected 4MB, found 2MB!
+Please select a proper value in your `sdkconfig.defaults` or via the `menuconfig` target!
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 0 compatible libraries
+Scanning dependencies...
+No dependencies
+Building in release mode
+Compiling .pio\build\esp32dev\src\main.c.o
+C:\Users\jiaodu_\\.platformio\\penv\\Scripts\\platformio.exe : src/main.c: In f
+unction 'motor_update_task':
+所在位置 行:1 字符: 1
++ C:\Users\jiaodu_\\.platformio\\penv\\Scripts\\platformio.exe run --ta ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (src/main.c: In ...r_update_task': 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+src/main.c:29:23: error: implicit declaration of function 'esp_timer_get_time' 
+[-Wimplicit-function-declaration]
+   29 |         int64_t now = esp_timer_get_time();
+      |                       ^~~~~~~~~~~~~~~~~~
+In file included from src/main.c:3:
+src/main.c:34:61: error: invalid use of undefined type 'struct FastAccelStepper
+'
+   34 |                      bj_motor_x.stepper ? bj_motor_x.stepper->getCurren
+tPosition() : 0,
+      |                                                             ^~
+C:/Users/jiaodu_/.platformio/packages/framework-espidf/components/log/include/e
+sp_log.h:220:167: note: in definition of macro 'ESP_LOG_LEVEL'
+  220 |         if (ESP_LOG_GET_LEVEL(configs)==ESP_LOG_ERROR)        { esp_log
+(ESP_LOG_CONFIG_INIT(ESP_LOG_ERROR),   tag, LOG_FORMAT(E, format), esp_log_time
+stamp(), tag, ##__VA_ARGS__); } \
+      |                                                                        
+                                                                               
+                ^~~~~~~~~~~
+C:/Users/jiaodu_/.platformio/packages/framework-espidf/components/log/include/e
+sp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INF
+O, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+src/main.c:33:13: note: in expansion of macro 'ESP_LOGI'
+   33 |             ESP_LOGI("motor_upd", "pos=%d running=%d now_angle=%.2f",
+      |             ^~~~~~~~
+src/main.c:34:61: error: invalid use of undefined type 'struct FastAccelStepper
+'
+   34 |                      bj_motor_x.stepper ? bj_motor_x.stepper->getCurren
+tPosition() : 0,
+      |                                                             ^~
+C:/Users/jiaodu_/.platformio/packages/framework-espidf/components/log/include/e
+sp_log.h:221:167: note: in definition of macro 'ESP_LOG_LEVEL'
+  221 |         else if (ESP_LOG_GET_LEVEL(configs)==ESP_LOG_WARN)    { esp_log
+(ESP_LOG_CONFIG_INIT(ESP_LOG_WARN),    tag, LOG_FORMAT(W, format), esp_log_time
+stamp(), tag, ##__VA_ARGS__); } \
+      |                                                                        
+                                                                               
+                ^~~~~~~~~~~
+C:/Users/jiaodu_/.platformio/packages/framework-espidf/components/log/include/e
+sp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INF
+O, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+src/main.c:33:13: note: in expansion of macro 'ESP_LOGI'
+   33 |             ESP_LOGI("motor_upd", "pos=%d running=%d now_angle=%.2f",
+      |             ^~~~~~~~
+src/main.c:34:61: error: invalid use of undefined type 'struct FastAccelStepper
+'
+   34 |                      bj_motor_x.stepper ? bj_motor_x.stepper->getCurren
+tPosition() : 0,
+      |                                                             ^~
+C:/Users/jiaodu_/.platformio/packages/framework-espidf/components/log/include/e
+sp_log.h:222:167: note: in definition of macro 'ESP_LOG_LEVEL'
+  222 |         else if (ESP_LOG_GET_LEVEL(configs)==ESP_LOG_DEBUG)   { esp_log
+(ESP_LOG_CONFIG_INIT(ESP_LOG_DEBUG),   tag, LOG_FORMAT(D, format), esp_log_time
+stamp(), tag, ##__VA_ARGS__); } \
+      |                                                                        
+                                                                               
+                ^~~~~~~~~~~
+C:/Users/jiaodu_/.platformio/packages/framework-espidf/components/log/include/e
+sp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INF
+O, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+src/main.c:33:13: note: in expansion of macro 'ESP_LOGI'
+   33 |             ESP_LOGI("motor_upd", "pos=%d running=%d now_angle=%.2f",
+      |             ^~~~~~~~
+src/main.c:34:61: error: invalid use of undefined type 'struct FastAccelStepper
+'
+   34 |                      bj_motor_x.stepper ? bj_motor_x.stepper->getCurren
+tPosition() : 0,
+      |                                                             ^~
+C:/Users/jiaodu_/.platformio/packages/framework-espidf/components/log/include/e
+sp_log.h:223:167: note: in definition of macro 'ESP_LOG_LEVEL'
+  223 |         else if (ESP_LOG_GET_LEVEL(configs)==ESP_LOG_VERBOSE) { esp_log
+(ESP_LOG_CONFIG_INIT(ESP_LOG_VERBOSE), tag, LOG_FORMAT(V, format), esp_log_time
+stamp(), tag, ##__VA_ARGS__); } \
+      |                                                                        
+                                                                               
+                ^~~~~~~~~~~
+C:/Users/jiaodu_/.platformio/packages/framework-espidf/components/log/include/e
+sp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INF
+O, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+src/main.c:33:13: note: in expansion of macro 'ESP_LOGI'
+   33 |             ESP_LOGI("motor_upd", "pos=%d running=%d now_angle=%.2f",
+      |             ^~~~~~~~
+src/main.c:34:61: error: invalid use of undefined type 'struct FastAccelStepper
+'
+   34 |                      bj_motor_x.stepper ? bj_motor_x.stepper->getCurren
+tPosition() : 0,
+      |                                                             ^~
+C:/Users/jiaodu_/.platformio/packages/framework-espidf/components/log/include/e
+sp_log.h:224:167: note: in definition of macro 'ESP_LOG_LEVEL'
+  224 |         else                                                  { esp_log
+(ESP_LOG_CONFIG_INIT(ESP_LOG_INFO),    tag, LOG_FORMAT(I, format), esp_log_time
+stamp(), tag, ##__VA_ARGS__); } \
+      |                                                                        
+                                                                               
+                ^~~~~~~~~~~
+C:/Users/jiaodu_/.platformio/packages/framework-espidf/components/log/include/e
+sp_log.h:127:41: note: in expansion of macro 'ESP_LOG_LEVEL_LOCAL'
+  127 | #define ESP_LOGI(tag, format, ...) do { ESP_LOG_LEVEL_LOCAL(ESP_LOG_INF
+O, tag, format, ##__VA_ARGS__); } while(0)
+      |                                         ^~~~~~~~~~~~~~~~~~~
+src/main.c:33:13: note: in expansion of macro 'ESP_LOGI'
+   33 |             ESP_LOGI("motor_upd", "pos=%d running=%d now_angle=%.2f",
+      |             ^~~~~~~~
+*** [.pio\build\esp32dev\src\main.c.o] Error 1
+========================= [FAILED] Took 29.04 seconds =========================

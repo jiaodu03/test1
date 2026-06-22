@@ -1,0 +1,85 @@
+﻿Processing esp32dev (platform: espressif32; board: esp32dev; framework: espidf)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (6.12.0) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-espidf @ 3.50500.0 (5.5.0) 
+ - tool-cmake @ 3.30.2 
+ - tool-esp-rom-elfs @ 0.0.1+20241011 
+ - tool-esptoolpy @ 2.40900.250804 (4.9.0) 
+ - tool-idf @ 1.0.1 
+ - tool-mconf @ 1.4060000.20190628 (406.0.0) 
+ - tool-ninja @ 1.9.0 
+ - tool-riscv32-esp-elf-gdb @ 11.2.0+20220823 
+ - tool-xtensa-esp-elf-gdb @ 11.2.0+20230208 
+ - toolchain-esp32ulp @ 1.23800.240113 (2.38.0) 
+ - toolchain-xtensa-esp-elf @ 14.2.0+20241119
+Reading CMake configuration...
+Warning! Flash memory size mismatch detected. Expected 4MB, found 2MB!
+Please select a proper value in your `sdkconfig.defaults` or via the `menuconfig` target!
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 0 compatible libraries
+Scanning dependencies...
+No dependencies
+Building in release mode
+Compiling .pio\build\esp32dev\src\main.c.o
+Compiling .pio\build\esp32dev\components\TMC2209\tmc2209.cpp.o
+C:\Users\jiaodu_\.platformio\penv\Scripts\platformio.exe : components/TMC2209/t
+mc2209.cpp:21:1: warning: missing initializer for member 'BY_HandleTypeDef::ste
+pper' [-Wmissing-field-initializers]
+所在位置 行:1 字符: 1
++ C:\Users\jiaodu_\.platformio\penv\Scripts\platformio.exe run 2>&1 | O ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (components/TMC2...d-initializers] 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   21 | };
+      | ^
+components/TMC2209/tmc2209.cpp:21:1: warning: missing initializer for member 'B
+Y_HandleTypeDef::now_angle' [-Wmissing-field-initializers]
+components/TMC2209/tmc2209.cpp:21:1: warning: missing initializer for member 'B
+Y_HandleTypeDef::target_angle' [-Wmissing-field-initializers]
+components/TMC2209/tmc2209.cpp:21:1: warning: missing initializer for member 'B
+Y_HandleTypeDef::mode' [-Wmissing-field-initializers]
+components/TMC2209/tmc2209.cpp:21:1: warning: missing initializer for member 'B
+Y_HandleTypeDef::continuous_rotate' [-Wmissing-field-initializers]
+components/TMC2209/tmc2209.cpp:21:1: warning: missing initializer for member 'B
+Y_HandleTypeDef::speed_rpm' [-Wmissing-field-initializers]
+components/TMC2209/tmc2209.cpp:21:1: warning: missing initializer for member 'B
+Y_HandleTypeDef::dir' [-Wmissing-field-initializers]
+components/TMC2209/tmc2209.cpp:21:1: warning: missing initializer for member 'B
+Y_HandleTypeDef::ms' [-Wmissing-field-initializers]
+components/TMC2209/tmc2209.cpp:21:1: warning: missing initializer for member 'B
+Y_HandleTypeDef::is_enabled' [-Wmissing-field-initializers]
+components/TMC2209/tmc2209.cpp:21:1: warning: missing initializer for member 'B
+Y_HandleTypeDef::is_moving' [-Wmissing-field-initializers]
+components/TMC2209/tmc2209.cpp:21:1: warning: missing initializer for member 'B
+Y_HandleTypeDef::speed_steps_per_sec' [-Wmissing-field-initializers]
+components/TMC2209/tmc2209.cpp:21:1: warning: missing initializer for member 'B
+Y_HandleTypeDef::steps_per_rev' [-Wmissing-field-initializers]
+components/TMC2209/tmc2209.cpp:21:1: warning: missing initializer for member 'B
+Y_HandleTypeDef::flag' [-Wmissing-field-initializers]
+components/TMC2209/tmc2209.cpp:25:16: warning: 'int64_t get_time_us()' defined 
+but not used [-Wunused-function]
+   25 | static int64_t get_time_us(void) {
+      |                ^~~~~~~~~~~
+Archiving .pio\build\esp32dev\esp-idf\TMC2209\libTMC2209.a
+Indexing .pio\build\esp32dev\esp-idf\TMC2209\libTMC2209.a
+Generating project linker script .pio\build\esp32dev\sections.ld
+Linking .pio\build\esp32dev\firmware.elf
+Retrieving maximum program size .pio\build\esp32dev\firmware.elf
+Checking size .pio\build\esp32dev\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]  11.6% (used 37952 bytes from 327680 bytes)
+Flash: [========= ]  85.8% (used 899253 bytes from 1048576 bytes)
+Building .pio\build\esp32dev\firmware.bin
+esptool.py v4.9.0
+Creating esp32 image...
+Merged 2 ELF sections
+Successfully created esp32 image.
+========================= [SUCCESS] Took 50.22 seconds =========================
